@@ -5,6 +5,12 @@ All notable changes to oscore-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2
+
+### Changed
+
+- The README program calls the first `derive` without a binding and keeps `let _ =` before the second, which is the last expression of `contexts`, a function with no return type.  The `push` calls that fill the secret, the salt and the request drop their `Result` with `let _ =` and a comment that says the bytes fit the buffers.  No signature of the package changed.
+
 ## 0.1.1
 
 ### Changed

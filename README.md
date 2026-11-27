@@ -49,16 +49,17 @@ use oscmsg
 
 // The master secret 01..10 and the master salt of RFC 8613 appendix C.1.
 fn contexts(var client: OscoreCtx, var server: OscoreCtx)
+    // The 16 bytes of the secret and the 8 of the salt fit the 256 each buffer holds.
     var secret: Vec[u8; 256] = Vec.new()
     for i in 1..17
-        let _a = secret.push(i as u8)
+        let _ = secret.push(i as u8)
     var salt: Vec[u8; 256] = Vec.new()
     for b in [0x9e, 0x7c, 0xa9, 0x22, 0x23, 0x78, 0x63, 0x40]
-        let _b = salt.push(b as u8)
+        let _ = salt.push(b as u8)
     var none: Vec[u8; 256] = Vec.new()
     // The client's Sender ID is empty and its Recipient ID 01; the server the other way round.
-    let _c = oscctx.derive(var client, var secret, 16, var salt, 8, 0, 0, 1, 1, var none, -1)
-    let _d = oscctx.derive(var server, var secret, 16, var salt, 8, 1, 1, 0, 0, var none, -1)
+    oscctx.derive(var client, var secret, 16, var salt, 8, 0, 0, 1, 1, var none, -1)
+    let _ = oscctx.derive(var server, var secret, 16, var salt, 8, 1, 1, 0, 0, var none, -1)
 
 fn main() [io]
     var client = oscctx.new_ctx()
@@ -66,10 +67,11 @@ fn main() [io]
     contexts(var client, var server)
 
     // A CoAP GET for /tv1 on host "localhost": 44 01 5d1f 00003974 | 39 localhost | 83 tv1.
+    // The 22 bytes of the request fit the 1152 the buffer holds.
     var request: Vec[u8; 1152] = Vec.new()
     for b in [0x44, 0x01, 0x5d, 0x1f, 0x00, 0x00, 0x39, 0x74, 0x39, 0x6c, 0x6f, 0x63, 0x61, 0x6c, 0x68, 0x6f, 0x73,
               0x74, 0x83, 0x74, 0x76, 0x31]
-        let _e = request.push(b as u8)
+        let _ = request.push(b as u8)
 
     // The client protects it.  What goes on the wire is a POST with the OSCORE option.
     var wire: Vec[u8; 1152] = Vec.new()
