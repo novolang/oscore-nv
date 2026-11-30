@@ -5,6 +5,12 @@ All notable changes to oscore-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.3 - 2026-11-30
+
+### Changed
+
+- The SHA-256 block loader of osckdf calls `bytes.read_u32_be` in place of its private `word_at`, and the two-byte option extension of oscopt calls `bytes.read_u16_be`.  No signature of the package and no answer changed.  The package needs novo-lang 0.26.7 or later, the release in which `bytes.read_u32_be` over a `Vec[u8; N]` links the shared reader of its width and order.
+
 ## 0.1.2
 
 ### Changed

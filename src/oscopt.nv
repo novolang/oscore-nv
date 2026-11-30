@@ -198,7 +198,7 @@ fn ext(var m: OscMsg, nibble: Int, at: Int, end: Int) -> Int
     // 14: two bytes follow.  The caller has put 15 aside.
     if at + 2 > end
         return -1
-    (m[at] as Int << 8) + m[at + 1] as Int + 269
+    bytes.read_u16_be(m, at) + 269
 
 // The size of the extension of a nibble: 0, 1 or 2.
 @tier(embedded)

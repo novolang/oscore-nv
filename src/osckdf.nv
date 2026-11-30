@@ -29,24 +29,14 @@ pub alias KdfBuf = Vec[u8; 256]
 // A SHA-256 digest.
 pub alias Digest = Vec[u8; 32]
 
-// The big-endian word at `at` of a buffer.  Every block read is inside the
-// buffer or inside the padded tail, so no read goes past the end.
-@tier(embedded)
-@no_alloc
-fn word_at(var m: KdfBuf, at: Int) -> Int
-    var v = 0
-    for i in 0..4
-        v = (v << 8) | m[at + i] as Int
-    v
-
 // The 64-byte block that starts at `at`.
 @tier(embedded)
 @no_alloc
 fn block_at(var m: KdfBuf, at: Int) -> Block
-    Block { w: [word_at(var m, at), word_at(var m, at + 4), word_at(var m, at + 8), word_at(var m, at + 12),
-                word_at(var m, at + 16), word_at(var m, at + 20), word_at(var m, at + 24), word_at(var m, at + 28),
-                word_at(var m, at + 32), word_at(var m, at + 36), word_at(var m, at + 40), word_at(var m, at + 44),
-                word_at(var m, at + 48), word_at(var m, at + 52), word_at(var m, at + 56), word_at(var m, at + 60)] }
+    Block { w: [bytes.read_u32_be(m, at), bytes.read_u32_be(m, at + 4), bytes.read_u32_be(m, at + 8), bytes.read_u32_be(m, at + 12),
+                bytes.read_u32_be(m, at + 16), bytes.read_u32_be(m, at + 20), bytes.read_u32_be(m, at + 24), bytes.read_u32_be(m, at + 28),
+                bytes.read_u32_be(m, at + 32), bytes.read_u32_be(m, at + 36), bytes.read_u32_be(m, at + 40), bytes.read_u32_be(m, at + 44),
+                bytes.read_u32_be(m, at + 48), bytes.read_u32_be(m, at + 52), bytes.read_u32_be(m, at + 56), bytes.read_u32_be(m, at + 60)] }
 
 // Append the four bytes of a state word, most significant first.
 @tier(embedded)
